@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Administration | Wildlife Sentinel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">🛡️</span>
+                <span>Wildlife Sentinel</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="systemadmindashboard.html" class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="users.html" class="nav-link">
+                    Users
+                </a>
+
+                <a href="zones.html" class="nav-link">
+                    Zones
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    Settings
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <div class="profile-mini">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <div class="profile-mini-name">
+                            System Admin
+                        </div>
+
+                        <span class="text-small text-muted">
+                            Administrator
+                        </span>
+                    </div>
+
+                </div>
+
+                <button class="menu-button" id="menuButton">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE NAVIGATION -->
+
+        <div class="mobile-menu" id="mobileMenu">
+
+            <a href="systemadmindashboard.html">
+                Dashboard
+            </a>
+
+            <a href="users.html">
+                Users
+            </a>
+
+            <a href="zones.html">
+                Zones
+            </a>
+
+            <a href="settings.html">
+                Settings
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="page">
+
+        <div class="container">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <header class="dashboard-header admin-page-header">
+
+                <div>
+
+                    <span class="badge badge-info">
+                        SYSTEM ADMINISTRATION
+                    </span>
+
+                    <h1>
+                        Administration Dashboard
+                    </h1>
+
+                    <p class="text-muted">
+                        Manage users, conservation zones, alert rules
+                        and system data sources.
+                    </p>
+
+                </div>
+
+
+                <div class="admin-system-indicator">
+
+                    <span class="admin-online-dot"></span>
+
+                    <div>
+                        <strong>System Operational</strong>
+                        <span class="text-small">
+                            All core services running
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 OVERVIEW STATISTICS (loaded dynamically)
+            ================================================== -->
+
+            <section class="stats-grid admin-stat-grid" id="adminStats">
+
+                <!-- These values will be fetched from the backend -->
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🗺️</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Active Zones</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Alert Rules</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📡</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Data Sources</div>
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ADMINISTRATION GRID
+            ================================================== -->
+
+            <div class="admin-dashboard-grid">
+
+
+                <!-- =================================================
+                     USER ADMINISTRATION
+                ================================================== -->
+
+                <section class="card admin-users-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                User Administration
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Manage system accounts and role assignments.
+                            </p>
+
+                        </div>
+
+                        <a href="users.html"
+                           class="btn btn-primary btn-sm">
+                            Manage Users
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-user-list" id="userAdminList">
+
+                        <!-- This will be populated with real counts from the backend -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     SYSTEM HEALTH
+                ================================================== -->
+
+                <section class="card admin-health-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                System Health
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Core service status
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-health-list" id="systemHealthList">
+
+                        <!-- This will be populated with real service status -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     ZONE MANAGEMENT
+                ================================================== -->
+
+                <section class="card admin-zone-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Zone & Geofence Management
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Configure conservation areas and boundaries.
+                            </p>
+
+                        </div>
+
+                        <a href="zones.html"
+                           class="btn btn-outline btn-sm">
+                            Manage Zones
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-zone-list" id="zoneList">
+
+                        <!-- This will be populated with real zone data -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <section class="card admin-actions-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Administration
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Common system management tasks.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-action-grid">
+
+
+                        <a href="admincreateaccount.html"
+                           class="admin-action">
+
+                            <span class="admin-action-icon">
+                                👤
+                            </span>
+
+                            <strong>
+                                Add User
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Create account
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="zones.html"
+                           class="admin-action">
+
+                            <span class="admin-action-icon">
+                                📍
+                            </span>
+
+                            <strong>
+                                Add Zone
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Create boundary
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="settings.html"
+                           class="admin-action">
+
+                            <span class="admin-action-icon">
+                                🚨
+                            </span>
+
+                            <strong>
+                                Alert Rules
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Configure thresholds
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="settings.html"
+                           class="admin-action">
+
+                            <span class="admin-action-icon">
+                                📡
+                            </span>
+
+                            <strong>
+                                Data Sources
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Manage sources
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     SYSTEM CONFIGURATION
+                ================================================== -->
+
+                <section class="card admin-config-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                System Configuration
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Current alert engine configuration.
+                            </p>
+
+                        </div>
+
+                        <a href="settings.html"
+                           class="btn btn-outline btn-sm">
+                            Configure
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-config-grid" id="configGrid">
+
+                        <!-- This will be populated with real configuration values -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     DATA SOURCES
+                ================================================== -->
+
+                <section class="card admin-data-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Data Sources
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Manage simulated and external data feeds.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-data-source-list" id="dataSourceList">
+
+                        <!-- This will be populated with real data source status -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     ADMINISTRATIVE ACTIVITY
+                ================================================== -->
+
+                <section class="card admin-activity-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Recent Administrative Activity
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Latest system configuration changes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-activity-list" id="adminActivityList">
+
+                        <!-- This will be populated with real activity logs -->
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+
+<!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="flex justify-between flex-wrap gap-md">
+
+                <div>
+
+                    <div class="brand"
+                         style="color:white;">
+
+                        <span class="brand-icon">
+                            🛡️
+                        </span>
+
+                        Wildlife Sentinel
+
+                    </div>
+
+                    <p class="footer-text">
+                        Intelligent wildlife protection.
+                    </p>
+
+                </div>
+
+                <div class="footer-text">
+                    System Admin
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT (only required for interactivity)
+    ====================================================== -->
+
+    <script>
+
+        // Mobile menu toggle
+        const menuButton = document.getElementById("menuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("active");
+        });
+
+        // =========================================================
+        // Placeholder for future data loading via AJAX
+        // Uncomment and implement when backend endpoints are ready
+        // =========================================================
+
+        /*
+        async function loadAdminData() {
+            try {
+                const statsResponse = await fetch('/api/admin/stats');
+                const stats = await statsResponse.json();
+                document.querySelector('.stat-value').textContent = stats.users;
+                // ... update other stats
+
+                const usersResponse = await fetch('/api/admin/users');
+                const userData = await usersResponse.json();
+                // ... populate userAdminList
+
+                // ... similar for other sections
+            } catch (error) {
+                console.error('Failed to load admin data:', error);
+            }
+        }
+
+        // Call on page load
+        loadAdminData();
+        */
+
+    </script>
+
+</body>
+
+</html>

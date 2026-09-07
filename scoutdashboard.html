@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Wildlife Sentinel Community Scout Dashboard">
+
+    <title>Scout Dashboard | Wildlife Sentinel</title>
+
+    <!-- Shared stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">🛡️</span>
+                <span>Wildlife Sentinel</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="scoutdashboard.html"
+                   class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="report.html"
+                   class="nav-link">
+                    Report Incident
+                </a>
+
+                <a href="history.html"
+                   class="nav-link">
+                    My Reports
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <div class="profile-mini">
+
+                    <div class="avatar">
+                        S
+                    </div>
+
+                    <span class="profile-mini-name">
+                        Scout
+                    </span>
+
+                </div>
+
+                <button class="menu-button"
+                        aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="page">
+
+        <div class="container">
+
+
+            <!-- =================================================
+                 DASHBOARD HEADER
+                 ================================================= -->
+
+            <div class="dashboard-header scout-header">
+
+                <div>
+
+                    <span class="badge badge-success">
+                        ● COMMUNITY SCOUT
+                    </span>
+
+                    <h1>
+                        Scout Dashboard
+                    </h1>
+
+                    <p class="text-muted">
+                        Report wildlife incidents and help
+                        conservation teams respond quickly.
+                    </p>
+
+                </div>
+
+                <div class="scout-location">
+
+                    <span class="text-small text-muted">
+                        Current Area
+                    </span>
+
+                    <strong>
+                        South Conservation Zone
+                    </strong>
+
+                    <span class="text-small text-success">
+                        ● Location available
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 QUICK REPORT
+                 ================================================= -->
+
+            <section class="scout-report-hero">
+
+                <div>
+
+                    <span class="badge badge-secondary">
+                        FIELD REPORTING
+                    </span>
+
+                    <h2>
+                        See something?
+                        Report it.
+                    </h2>
+
+                    <p>
+                        Quickly report wildlife incidents,
+                        crop damage, livestock loss or
+                        suspicious activity to the
+                        conservation team.
+                    </p>
+
+                </div>
+
+                <a href="report.html"
+                   class="btn btn-secondary btn-lg">
+
+                    + Report Incident
+
+                </a>
+
+            </section>
+
+
+            <!-- =================================================
+                 STATISTICS
+                 ================================================= -->
+
+            <section class="stats-grid scout-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <div class="stat-value">
+                            08
+                        </div>
+
+                        <div class="stat-label">
+                            My Reports
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <div class="stat-value">
+                            02
+                        </div>
+
+                        <div class="stat-label">
+                            Under Review
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <div class="stat-value">
+                            06
+                        </div>
+
+                        <div class="stat-label">
+                            Resolved
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DASHBOARD GRID
+                 ================================================= -->
+
+            <div class="dashboard scout-dashboard">
+
+                <!-- =================================================
+                     MAIN COLUMN
+                     ================================================= -->
+
+                <div class="dashboard-main">
+
+
+                    <!-- RECENT REPORTS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    My Recent Reports
+                                </h2>
+
+                                <p class="card-subtitle">
+                                    Track incidents you have submitted
+                                </p>
+
+                            </div>
+
+                            <a href="history.html"
+                               class="btn btn-outline btn-sm">
+
+                                View All
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="scout-report-list">
+
+
+                                <!-- Report 1 -->
+
+                                <article class="scout-report">
+
+                                    <div class="scout-report-icon">
+                                        🐘
+                                    </div>
+
+                                    <div class="scout-report-content">
+
+                                        <div class="scout-report-top">
+
+                                            <h3>
+                                                Wildlife sighting
+                                            </h3>
+
+                                            <span class="badge badge-success">
+                                                RESOLVED
+                                            </span>
+
+                                        </div>
+
+                                        <p class="text-muted text-small">
+
+                                            Elephant herd spotted
+                                            close to the community
+                                            boundary.
+
+                                        </p>
+
+                                        <div class="scout-report-meta">
+
+                                            <span>
+                                                📍 South Zone
+                                            </span>
+
+                                            <span>
+                                                2 hours ago
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+
+                                <!-- Report 2 -->
+
+                                <article class="scout-report">
+
+                                    <div class="scout-report-icon">
+                                        🐄
+                                    </div>
+
+                                    <div class="scout-report-content">
+
+                                        <div class="scout-report-top">
+
+                                            <h3>
+                                                Livestock loss
+                                            </h3>
+
+                                            <span class="badge badge-warning">
+                                                UNDER REVIEW
+                                            </span>
+
+                                        </div>
+
+                                        <p class="text-muted text-small">
+
+                                            Two cattle reported missing
+                                            near the settlement boundary.
+
+                                        </p>
+
+                                        <div class="scout-report-meta">
+
+                                            <span>
+                                                📍 River Zone
+                                            </span>
+
+                                            <span>
+                                                5 hours ago
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+
+                                <!-- Report 3 -->
+
+                                <article class="scout-report">
+
+                                    <div class="scout-report-icon">
+                                        🌾
+                                    </div>
+
+                                    <div class="scout-report-content">
+
+                                        <div class="scout-report-top">
+
+                                            <h3>
+                                                Crop damage
+                                            </h3>
+
+                                            <span class="badge badge-info">
+                                                RECEIVED
+                                            </span>
+
+                                        </div>
+
+                                        <p class="text-muted text-small">
+
+                                            Wildlife activity caused
+                                            damage to crops near the
+                                            eastern boundary.
+
+                                        </p>
+
+                                        <div class="scout-report-meta">
+
+                                            <span>
+                                                📍 East Zone
+                                            </span>
+
+                                            <span>
+                                                Yesterday
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- REPORTING CATEGORIES -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    What would you like to report?
+                                </h2>
+
+                                <p class="card-subtitle">
+                                    Select a category to start a report
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="scout-category-grid">
+
+
+                                <a href="report.html?type=crop"
+                                   class="scout-category">
+
+                                    <span class="scout-category-icon">
+                                        🌾
+                                    </span>
+
+                                    <strong>
+                                        Crop Damage
+                                    </strong>
+
+                                    <span class="text-small text-muted">
+                                        Wildlife affecting crops
+                                    </span>
+
+                                </a>
+
+
+                                <a href="report.html?type=livestock"
+                                   class="scout-category">
+
+                                    <span class="scout-category-icon">
+                                        🐄
+                                    </span>
+
+                                    <strong>
+                                        Livestock Loss
+                                    </strong>
+
+                                    <span class="text-small text-muted">
+                                        Missing or injured livestock
+                                    </span>
+
+                                </a>
+
+
+                                <a href="report.html?type=sighting"
+                                   class="scout-category">
+
+                                    <span class="scout-category-icon">
+                                        👁️
+                                    </span>
+
+                                    <strong>
+                                        Wildlife Sighting
+                                    </strong>
+
+                                    <span class="text-small text-muted">
+                                        Report wildlife activity
+                                    </span>
+
+                                </a>
+
+
+                                <a href="report.html?type=suspicious"
+                                   class="scout-category">
+
+                                    <span class="scout-category-icon">
+                                        ⚠️
+                                    </span>
+
+                                    <strong>
+                                        Suspicious Activity
+                                    </strong>
+
+                                    <span class="text-small text-muted">
+                                        Report unusual activity
+                                    </span>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- REPORTING PROCESS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    Your reports make a difference
+                                </h2>
+
+                                <p class="card-subtitle">
+                                    Every report contributes to
+                                    conservation intelligence.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="grid grid-3">
+
+
+                                <div class="scout-process">
+
+                                    <span class="badge badge-neutral">
+                                        01
+                                    </span>
+
+                                    <h3>
+                                        Report
+                                    </h3>
+
+                                    <p class="text-muted text-small">
+
+                                        Submit what you observed
+                                        from the field.
+
+                                    </p>
+
+                                </div>
+
+
+                                <div class="scout-process">
+
+                                    <span class="badge badge-neutral">
+                                        02
+                                    </span>
+
+                                    <h3>
+                                        Locate
+                                    </h3>
+
+                                    <p class="text-muted text-small">
+
+                                        Your location is associated
+                                        with the nearest monitored
+                                        zone.
+
+                                    </p>
+
+                                </div>
+
+
+                                <div class="scout-process">
+
+                                    <span class="badge badge-neutral">
+                                        03
+                                    </span>
+
+                                    <h3>
+                                        Track
+                                    </h3>
+
+                                    <p class="text-muted text-small">
+
+                                        Follow the status of your
+                                        submitted report.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =================================================
+                     SIDEBAR
+                     ================================================= -->
+
+                <aside class="dashboard-sidebar">
+
+
+                    <!-- LOCATION -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <h2 class="card-title">
+                                Your Location
+                            </h2>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="location-box">
+
+                                <div class="location-label">
+                                    Current Zone
+                                </div>
+
+                                <strong>
+                                    South Conservation Zone
+                                </strong>
+
+                                <div class="coordinates">
+                                    -13.1050, 31.6050
+                                </div>
+
+                                <span class="badge badge-success">
+                                    ● Location Available
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- REPORT STATUS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <h2 class="card-title">
+                                Report Status
+                            </h2>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="scout-status-list">
+
+                                <div class="scout-status-item">
+
+                                    <span class="status-dot received"></span>
+
+                                    <div>
+
+                                        <strong>
+                                            Received
+                                        </strong>
+
+                                        <p class="text-small text-muted">
+                                            Report submitted successfully
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="scout-status-item">
+
+                                    <span class="status-dot review"></span>
+
+                                    <div>
+
+                                        <strong>
+                                            Under Review
+                                        </strong>
+
+                                        <p class="text-small text-muted">
+                                            Conservation team assessing report
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="scout-status-item">
+
+                                    <span class="status-dot resolved"></span>
+
+                                    <div>
+
+                                        <strong>
+                                            Resolved
+                                        </strong>
+
+                                        <p class="text-small text-muted">
+                                            Incident response completed
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- HELP -->
+
+                    <section class="card scout-help">
+
+                        <div class="card-body">
+
+                            <div class="stat-icon">
+                                💡
+                            </div>
+
+                            <h3>
+                                Reporting tip
+                            </h3>
+
+                            <p class="text-muted text-small">
+
+                                Include as much detail as possible.
+                                Photos and accurate locations can
+                                help conservation teams respond
+                                faster.
+
+                            </p>
+
+                            <a href="report.html"
+                               class="btn btn-primary btn-block">
+
+                                Make a Report
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="flex justify-between flex-wrap gap-md">
+
+                <div>
+
+                    <div class="brand"
+                         style="color:white;">
+
+                        <span class="brand-icon">
+                            🛡️
+                        </span>
+
+                        Wildlife Sentinel
+
+                    </div>
+
+                    <p class="footer-text">
+                        Intelligent wildlife protection.
+                    </p>
+
+                </div>
+
+                <div class="footer-text">
+                    Community Reporting
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         MOBILE MENU
+         ===================================================== -->
+
+    <div class="mobile-menu hidden">
+
+        <a href="scoutdashboard.html"
+           class="active">
+            Dashboard
+        </a>
+
+        <a href="report.html">
+            Report Incident
+        </a>
+
+        <a href="history.html">
+            My Reports
+        </a>
+
+        <a href="../login.html">
+            Sign Out
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVIGATION JS
+         ===================================================== -->
+
+    <script>
+
+        const menuButton =
+            document.querySelector(".menu-button");
+
+        const mobileMenu =
+            document.querySelector(".mobile-menu");
+
+        menuButton.addEventListener("click", () => {
+
+            mobileMenu.classList.toggle("hidden");
+
+        });
+
+        document.querySelectorAll(".mobile-menu a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    mobileMenu.classList.add("hidden");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+</html>

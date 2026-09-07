@@ -1,0 +1,56 @@
+wildlife-sentinel/
+│
+├── frontend/
+│   ├── index.html
+│   ├── login.html
+│   │
+│   ├── ranger/
+│   │   ├── dashboard.html
+│   │   ├── alerts.html
+│   │   ├── incidents.html
+│   │   └── patrols.html
+│   │
+│   ├── scout/
+│   │   ├── dashboard.html
+│   │   ├── report.html
+│   │   └── history.html
+│   │
+│   ├── operator/
+│   │   ├── dashboard.html
+│   │   └── safety-map.html
+│   │
+│   ├── supervisor/
+│   │   ├── dashboard.html
+│   │   ├── trends.html
+│   │   └── reports.html
+│   │
+│   └── admin/
+│       ├── dashboard.html
+│       ├── users.html
+│       ├── zones.html
+│       └── settings.html
+│
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   │   └── auth.php
+│   │
+│   ├── api/
+│   │   ├── auth/
+│   │   ├── users/
+│   │   ├── incidents/
+│   │   ├── alerts/
+│   │   ├── zones/
+│   │   ├── reports/
+│   │   └── patrols/
+│   │
+│   └── services/
+│       ├── AlertService.php
+│       ├── IncidentService.php
+│       └── SimulationService.php
+│
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+│
+└── README.md

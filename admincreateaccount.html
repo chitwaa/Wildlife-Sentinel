@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Wildlife Sentinel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="admindashboard.html" class="brand">
+                <span class="brand-icon">🛡️</span>
+                <span>Wildlife Sentinel</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="systemadmindashboard.html" class="nav-link">
+                    Dashboard
+                </a>
+
+                <a href="createaccount.html" class="nav-link active">
+                    Accounts
+                </a>
+
+                <a href="#" class="nav-link">
+                    Zones
+                </a>
+
+                <a href="#" class="nav-link">
+                    Settings
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <div class="profile-mini">
+                    <div class="avatar">SA</div>
+                    <span class="profile-mini-name">
+                        System Admin
+                    </span>
+                </div>
+
+                <button
+                    class="menu-button"
+                    type="button"
+                    onclick="toggleMobileMenu()"
+                    aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+
+        <div class="mobile-menu" id="mobileMenu">
+
+            <a href="admindashboard.html">
+                Dashboard
+            </a>
+
+            <a href="createaccount.html" class="active">
+                Accounts
+            </a>
+
+            <a href="#">
+                Zones
+            </a>
+
+            <a href="#">
+                Settings
+            </a>
+
+            <a href="login.html">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="dashboard">
+
+        <div class="container">
+
+            <!-- Page Header -->
+
+            <div class="dashboard-header">
+
+                
+
+                <h1>Create User Account</h1>
+
+                <p>
+                    Create a Wildlife Sentinel account and assign
+                    the appropriate role and operational zone.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 ACCOUNT FORM
+                 ================================================= -->
+
+            <div class="account-layout">
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <div class="card-title">
+                                User Information
+                            </div>
+
+                            <div class="card-subtitle">
+                                Enter the user's basic account details.
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <form class="form" id="createAccountForm"  action = "backend/admincreateaccount.php" method = "POST">
+
+
+                            <!-- Full Name -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="fullName"
+                                    class="form-label">
+
+                                    Full Name
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="full_name"
+                                    class="form-control"
+                                    placeholder="Enter full name"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Email -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="email"
+                                    class="form-label">
+
+                                    Email Address
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="user@example.com"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Password -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="password"
+                                    class="form-label">
+
+                                    Temporary Password
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter temporary password"
+                                    minlength="8"
+                                    required>
+
+                                <span class="form-help">
+                                    The password should contain at least
+                                    8 characters.
+                                </span>
+
+                            </div>
+
+
+                            <!-- Role -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="role"
+                                    class="form-label">
+
+                                    User Role
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <select
+                                    id="role"
+                                    name="role"
+                                    class="form-control"
+                                    required>
+
+                                    <option value="">
+                                        Select user role
+                                    </option>
+
+                                    <option value="RANGER">
+                                        Ranger
+                                    </option>
+
+                                    <option value="SCOUT">
+                                        Community Scout
+                                    </option>
+
+                                    <option value="OPERATOR">
+                                        Tourism / Lodge Operator
+                                    </option>
+
+                                    <option value="SUPERVISOR">
+                                        Supervisor / Conservation Agency Staff
+                                    </option>
+
+                                    <option value="ADMIN">
+                                        System Admin
+                                    </option>
+
+                                </select>
+
+                                <span class="form-help">
+                                    The selected role determines what
+                                    functionality the user can access.
+                                </span>
+
+                            </div>
+
+
+                            <!-- Zone -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="zone"
+                                    class="form-label">
+
+                                    Assigned Zone
+
+                                </label>
+
+                                <select
+                                    id="zone"
+                                    name="zone_id"
+                                    class="form-control">
+
+                                    <option value="">
+                                        No zone assigned
+                                    </option>
+
+                                    <option value="1">
+                                        Mosi-oa-Tunya Zone
+                                    </option>
+
+                                    <option value="2">
+                                        Lower Zambezi Zone
+                                    </option>
+
+                                    <option value="3">
+                                        Kafue Zone
+                                    </option>
+
+                                </select>
+
+                                <span class="form-help">
+                                    Zone assignments will eventually be
+                                    loaded from the system's zones table.
+                                </span>
+
+                            </div>
+
+
+                            <!-- Status -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="status"
+                                    class="form-label">
+
+                                    Account Status
+
+                                </label>
+
+                                <select
+                                    id="status"
+                                    name="status"
+                                    class="form-control">
+
+                                    <option value="ACTIVE">
+                                        Active
+                                    </option>
+
+                                    <option value="INACTIVE">
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Actions -->
+
+                            <div class="account-form-actions">
+
+                                <a
+                                    href="admindashboard.html"
+                                    class="btn btn-light">
+
+                                    Cancel
+
+                                </a>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary">
+
+                                    Create Account
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     ROLE INFORMATION
+                     ================================================= -->
+
+                <aside class="card account-role-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-title">
+                                Role Access
+                            </div>
+
+                            <div class="card-subtitle">
+                                Access granted by role
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <div class="role-access-list">
+
+
+                            <div class="role-access-item">
+
+                                <div class="role-access-icon">
+                                    🦺
+                                </div>
+
+                                <div>
+                                    <strong>Ranger</strong>
+
+                                    <p class="text-small text-muted">
+                                        Alerts, incidents, assigned
+                                        patrol zone and response logging.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="role-access-item">
+
+                                <div class="role-access-icon">
+                                    📱
+                                </div>
+
+                                <div>
+                                    <strong>Community Scout</strong>
+
+                                    <p class="text-small text-muted">
+                                        Incident reporting and own
+                                        submission history.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="role-access-item">
+
+                                <div class="role-access-icon">
+                                    🏕️
+                                </div>
+
+                                <div>
+                                    <strong>Tourism / Lodge Operator</strong>
+
+                                    <p class="text-small text-muted">
+                                        Read-only safety information
+                                        for the assigned area.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="role-access-item">
+
+                                <div class="role-access-icon">
+                                    📊
+                                </div>
+
+                                <div>
+                                    <strong>Supervisor</strong>
+
+                                    <p class="text-small text-muted">
+                                        Multi-zone monitoring, trends
+                                        and reporting.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="role-access-item">
+
+                                <div class="role-access-icon">
+                                    ⚙️
+                                </div>
+
+                                <div>
+                                    <strong>System Admin</strong>
+
+                                    <p class="text-small text-muted">
+                                        User management, zones,
+                                        thresholds and system settings.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="flex justify-between flex-wrap gap-md">
+
+                <div>
+
+                    <div class="brand"
+                         style="color:white;">
+
+                        <span class="brand-icon">
+                            🛡️
+                        </span>
+
+                        Wildlife Sentinel
+
+                    </div>
+
+                    <p class="footer-text">
+                        Intelligent wildlife protection.
+                    </p>
+
+                </div>
+
+                <div class="footer-text">
+                    System Admin
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        function toggleMobileMenu() {
+
+            const menu = document.getElementById("mobileMenu");
+
+            menu.classList.toggle("active");
+
+        }
+
+
+    </script>
+
+</body>
+</html>
+
