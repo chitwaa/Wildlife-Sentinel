@@ -1,0 +1,28 @@
+                    WILDLIFE SENTINEL
+                           │
+             ┌─────────────┴─────────────┐
+             │                           │
+          FRONTEND                    BACKEND/API
+             │                           │
+    ┌────────┼────────┐          ┌───────┼────────┐
+    │        │        │          │       │        │
+ Ranger    Scout   Operator   Auth    Incidents  Alerts
+ Dashboard Dashboard Dashboard       Responses  Zones
+    │        │        │                 │
+    └────────┼────────┘                 │
+             │                          │
+             └───────────┬──────────────┘
+                         │
+                    DATABASE
+                         │
+       ┌─────────────────┼─────────────────┐
+       │                 │                 │
+    Users            Incidents          Alerts
+    Zones            Responses          Geofences
+    Patrols          Detections          Reports
+       │                 │                 │
+       └─────────────────┼─────────────────┘
+                         │
+                  SIMULATION ENGINE
+                         │
+             GPS / Environment / AI

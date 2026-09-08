@@ -1,0 +1,14 @@
+| Module              | Responsible for                    |
+| ------------------- | ---------------------------------- |
+| Authentication      | Login, sessions, RBAC              |
+| User Management     | Admin creates/manages users        |
+| Incident Management | Create/view/update incidents       |
+| Alert Management    | Generate and manage alerts         |
+| Notification        | In-app/SMS notification simulation |
+| Ranger Module       | Ranger dashboard + responses       |
+| Scout Module        | Incident reporting + history       |
+| Tourism Module      | Safety map + safe information      |
+| Supervisor Module   | Analytics + trends + reports       |
+| Zone Management     | Zones and risk areas               |
+| Simulation/AI       | Simulated detections and data      |
+| Database            | Persistent storage                 |

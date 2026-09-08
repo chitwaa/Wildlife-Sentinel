@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Wildlife Sentinel Ranger Dashboard">
+
+    <title>Ranger Dashboard | Wildlife Sentinel</title>
+
+    <!-- Shared stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">🛡️</span>
+                <span>Wildlife Sentinel</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="rangerdashboard.html"
+                   class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="alerts.php"
+                   class="nav-link">
+                    Alerts
+                </a>
+
+                <a href="incidents.php"
+                   class="nav-link">
+                    Incidents
+                </a>
+
+                <a href="patrols.php"
+                   class="nav-link">
+                    Patrols
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <div class="profile-mini">
+                    <div class="avatar" id="profileAvatar">R</div>
+
+                    <span class="profile-mini-name" id="profileName">Ranger</span>
+                </div>
+
+                <button class="menu-button"
+                        aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN DASHBOARD
+         ===================================================== -->
+
+    <main class="page">
+
+        <div class="container">
+
+            <!-- Dashboard Header -->
+
+            <div class="dashboard-header ranger-header">
+
+                <div>
+
+                    <span class="badge badge-success">
+                        ● FIELD OPERATIONS
+                    </span>
+
+                    <h1>
+                        Ranger Dashboard
+                    </h1>
+
+                    <p class="text-muted">
+                        Monitor your patrol area, respond to
+                        incidents and protect wildlife.
+                    </p>
+
+                </div>
+
+                <div class="ranger-zone">
+
+                    <span class="text-small text-muted">
+                        Assigned Zone
+                    </span>
+
+                    <strong id="assignedZoneName">Loading…</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+                 ================================================= -->
+
+            <section class="stats-grid ranger-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🚨
+                    </div>
+
+                    <div>
+                        <div class="stat-value" data-stat-key="active_alerts">0</div>
+
+                        <div class="stat-label">
+                            Active Alerts
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🔴
+                    </div>
+
+                    <div>
+                        <div class="stat-value" data-stat-key="high_priority">0</div>
+
+                        <div class="stat-label">
+                            High Priority
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📍
+                    </div>
+
+                    <div>
+                        <div class="stat-value" data-stat-key="todays_incidents">0</div>
+
+                        <div class="stat-label">
+                            Today's Incidents
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+                        <div class="stat-value" data-stat-key="responses_logged">0</div>
+
+                        <div class="stat-label">
+                            Responses Logged
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DASHBOARD CONTENT
+                 ================================================= -->
+
+            <div class="dashboard ranger-dashboard">
+
+                <!-- =================================================
+                     MAIN COLUMN
+                     ================================================= -->
+
+                <div class="dashboard-main">
+
+
+                    <!-- ACTIVE ALERTS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    Active Alerts
+                                </h2>
+
+                                <p class="card-subtitle">
+                                    Incidents requiring attention
+                                </p>
+
+                            </div>
+
+                            <a href="alerts.php"
+                               class="btn btn-outline btn-sm">
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="alert-list" id="activeAlertsList"></div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- INCIDENT MAP -->
+
+                    <section class="card ranger-map-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    Patrol Area
+                                </h2>
+
+                                <p class="card-subtitle">
+                                    Recent activity within your assigned zone
+                                </p>
+
+                            </div>
+
+                            <span class="badge badge-success">
+                                LIVE
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="map-container ranger-map">
+
+                                <div class="map-placeholder" id="patrolMap"></div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RECENT RESPONSES -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    Recent Responses
+                                </h2>
+
+                                <p class="card-subtitle">
+                                    Your latest field actions
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="timeline" id="recentResponsesList"></div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =================================================
+                     SIDEBAR
+                     ================================================= -->
+
+                <aside class="dashboard-sidebar">
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    Quick Actions
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="quick-actions">
+
+                                          <a href="alerts.php"
+                                   class="quick-action">
+
+                                    <span class="quick-action-icon">
+                                        🚨
+                                    </span>
+
+                                    <span>
+                                        View Alerts
+                                    </span>
+
+                                </a>
+
+
+                                          <a href="incidents.php"
+                                   class="quick-action">
+
+                                    <span class="quick-action-icon">
+                                        📍
+                                    </span>
+
+                                    <span>
+                                        Report Incident
+                                    </span>
+
+                                </a>
+
+
+                                          <a href="patrols.php"
+                                   class="quick-action">
+
+                                    <span class="quick-action-icon">
+                                        🗺️
+                                    </span>
+
+                                    <span>
+                                        Patrol Route
+                                    </span>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CURRENT STATUS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <h2 class="card-title">
+                                Field Status
+                            </h2>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="field-status">
+
+                                <div class="status-row">
+
+                                    <span>
+                                        Patrol Status
+                                    </span>
+
+                                    <span class="badge badge-success" id="patrolStatusBadge">ACTIVE</span>
+
+                                </div>
+
+
+                                <div class="status-row">
+
+                                    <span>
+                                        GPS
+                                    </span>
+
+                                    <span class="text-success" id="gpsStatus">● Connected</span>
+
+                                </div>
+
+
+                                <div class="status-row">
+
+                                    <span>
+                                        Network
+                                    </span>
+
+                                    <span class="text-success" id="networkStatus">● Online</span>
+
+                                </div>
+
+
+                                <div class="status-row">
+
+                                    <span>
+                                        Current Zone
+                                    </span>
+
+                                    <strong id="currentZoneStatus">Loading…</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- NOTIFICATIONS -->
+
+                    <section class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2 class="card-title">
+                                    Notifications
+                                </h2>
+
+                            </div>
+
+                            <span class="badge badge-danger" id="notificationCount">0</span>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <div class="notification-list" id="notificationList"></div>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="flex justify-between flex-wrap gap-md">
+
+                <div>
+
+                    <div class="brand footer-brand">
+
+                        <span class="brand-icon">
+                            🛡️
+                        </span>
+
+                        Wildlife Sentinel
+
+                    </div>
+
+                    <p class="footer-text">
+                        Intelligent wildlife protection.
+                    </p>
+
+                </div>
+
+                <div class="footer-text">
+                    Ranger Operations
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         MOBILE MENU
+         ===================================================== -->
+
+    <div class="mobile-menu hidden">
+
+        <a href="rangerdashboard.html" class="active">
+            Dashboard
+        </a>
+
+        <a href="alerts.php">
+            Alerts
+        </a>
+
+        <a href="incidents.php">
+            Incidents
+        </a>
+
+        <a href="patrols.php">
+            Patrols
+        </a>
+
+        <a href="login.html">
+            Sign Out
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVIGATION JS
+         ===================================================== -->
+
+    <script>
+
+        const menuButton = document.querySelector(".menu-button");
+        const mobileMenu = document.querySelector(".mobile-menu");
+        const profileAvatar = document.getElementById("profileAvatar");
+        const profileName = document.getElementById("profileName");
+        const assignedZoneName = document.getElementById("assignedZoneName");
+        const patrolStatusBadge = document.getElementById("patrolStatusBadge");
+        const gpsStatus = document.getElementById("gpsStatus");
+        const networkStatus = document.getElementById("networkStatus");
+        const currentZoneStatus = document.getElementById("currentZoneStatus");
+        const notificationCount = document.getElementById("notificationCount");
+        const activeAlertsList = document.getElementById("activeAlertsList");
+        const patrolMap = document.getElementById("patrolMap");
+        const recentResponsesList = document.getElementById("recentResponsesList");
+        const notificationList = document.getElementById("notificationList");
+        const statValues = document.querySelectorAll("[data-stat-key]");
+
+        const escapeMap = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (character) => escapeMap[character]);
+        }
+
+        function formatDateTime(value) {
+            if (!value) {
+                return "";
+            }
+
+            const parsedDate = new Date(String(value).replace(" ", "T"));
+            if (Number.isNaN(parsedDate.getTime())) {
+                return String(value);
+            }
+
+            return parsedDate.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+        }
+
+        function initialsFromName(name) {
+            const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+            const letters = parts.slice(0, 2).map((part) => part.charAt(0)).join("");
+            return (letters || "R").toUpperCase();
+        }
+
+        function severityBadgeClass(severity) {
+            const normalized = String(severity || "").toUpperCase();
+            if (normalized === "CRITICAL") return "badge-critical";
+            if (normalized === "HIGH") return "badge-high";
+            if (normalized === "MEDIUM") return "badge-medium";
+            return "badge-success";
+        }
+
+        function severityCardClass(severity) {
+            const normalized = String(severity || "").toUpperCase();
+            if (normalized === "CRITICAL") return "critical";
+            if (normalized === "HIGH") return "high";
+            return "";
+        }
+
+        function mapLabelClass(severity) {
+            const normalized = String(severity || "").toUpperCase();
+            if (normalized === "CRITICAL") return "label-critical";
+            if (normalized === "HIGH") return "label-high";
+            return "label-medium";
+        }
+
+        function dotClass(severity) {
+            const normalized = String(severity || "").toUpperCase();
+            if (normalized === "CRITICAL") return "marker-critical";
+            if (normalized === "HIGH") return "marker-high";
+            return "marker-medium";
+        }
+
+        function renderEmptyState(container, message) {
+            container.innerHTML = `<div class="text-small text-muted">${escapeHtml(message)}</div>`;
+        }
+
+        function renderStats(stats) {
+            statValues.forEach((element) => {
+                const key = element.dataset.statKey;
+                element.textContent = Number(stats?.[key] ?? 0).toLocaleString();
+            });
+        }
+
+        function renderAlerts(alerts) {
+            if (!alerts.length) {
+                renderEmptyState(activeAlertsList, "No active alerts in your assigned zone.");
+                return;
+            }
+
+            activeAlertsList.innerHTML = alerts.map((alert) => `
+                <article class="alert-card ${severityCardClass(alert.severity)}">
+                    <div class="alert-top">
+                        <div>
+                            <span class="badge ${severityBadgeClass(alert.severity)}">${escapeHtml(alert.severity)}</span>
+                            <h3 class="alert-title">${escapeHtml(alert.title)}</h3>
+                        </div>
+                        <span class="text-small text-muted">${escapeHtml(formatDateTime(alert.created_at))}</span>
+                    </div>
+                    <p class="alert-description">${escapeHtml(alert.description || 'No description available.')}</p>
+                    <div class="alert-meta">
+                        <span>📍 ${escapeHtml(alert.zone_name)}</span>
+                        <span>📡 ${escapeHtml(alert.source)}</span>
+                    </div>
+                    <div class="alert-actions">
+                        <a class="btn btn-outline btn-sm" href="incidents.php">View Incidents</a>
+                        <a class="btn btn-primary btn-sm" href="alerts.php">View Details</a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderMap(zone, incidents) {
+            if (!patrolMap) {
+                return;
+            }
+
+            if (!zone || !zone.zone_name) {
+                patrolMap.innerHTML = '<div class="text-small text-muted">No assigned zone found.</div>';
+                return;
+            }
+
+            const incidentLabels = incidents.slice(0, 3).map((incident) => `
+                <div class="map-label ${mapLabelClass(incident.severity)}">${escapeHtml(incident.category)}</div>
+                <div class="map-marker ${dotClass(incident.severity)}">${incident.severity === 'CRITICAL' ? '!' : '•'}</div>
+            `).join('');
+
+            patrolMap.innerHTML = `
+                <div class="map-grid"></div>
+                <div class="map-zone zone-south"><span>${escapeHtml(zone.zone_name)}</span></div>
+                ${incidentLabels}
+                <div class="map-center"><span class="location-pulse">●</span> Ranger Position</div>
+            `;
+        }
+
+        function renderResponses(responses) {
+            if (!responses.length) {
+                renderEmptyState(recentResponsesList, "No responses logged yet.");
+                return;
+            }
+
+            recentResponsesList.innerHTML = responses.map((response) => `
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div>
+                        <h3 class="timeline-title">${escapeHtml(response.action)}</h3>
+                        <p class="text-small text-muted">${escapeHtml(response.notes || response.alert_type || 'No details available.')}</p>
+                        <span class="timeline-time">${escapeHtml(formatDateTime(response.responded_at))}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderNotifications(notifications) {
+            notificationCount.textContent = String(notifications.filter((item) => !item.is_read).length);
+
+            if (!notifications.length) {
+                renderEmptyState(notificationList, "No notifications.");
+                return;
+            }
+
+            notificationList.innerHTML = notifications.map((notification) => `
+                <div class="notification ${notification.is_read ? '' : 'unread'}">
+                    <div class="notification-icon">${notification.is_read ? '🛡️' : '🚨'}</div>
+                    <div class="notification-content">
+                        <div class="notification-title">${escapeHtml(notification.is_read ? 'Update' : 'New alert')}</div>
+                        <div class="notification-message">${escapeHtml(notification.message)}</div>
+                        <div class="notification-time">${escapeHtml(formatDateTime(notification.created_at))}</div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function loadRangerDashboard() {
+            try {
+                const response = await fetch('backend/rangerdashboarddata.php', { credentials: 'same-origin' });
+
+                if (response.status === 401) {
+                    window.location.href = 'login.html?error=invalid';
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const payload = await response.json();
+
+                if (!payload.success) {
+                    throw new Error(payload.message || 'Unable to load ranger dashboard data.');
+                }
+
+                profileAvatar.textContent = payload.profile?.initials || initialsFromName(payload.profile?.full_name);
+                profileName.textContent = payload.profile?.full_name || 'Ranger';
+                assignedZoneName.textContent = payload.zone?.zone_name || 'Unassigned';
+                currentZoneStatus.textContent = payload.zone?.zone_name || 'Unassigned';
+                patrolStatusBadge.textContent = payload.zone?.is_active ? 'ACTIVE' : 'INACTIVE';
+                gpsStatus.textContent = payload.zone?.zone_name ? '● Connected' : '● Offline';
+                networkStatus.textContent = '● Online';
+
+                renderStats(payload.stats || {});
+                renderAlerts(payload.alerts || []);
+                renderMap(payload.zone || {}, payload.incidents || []);
+                renderResponses(payload.responses || []);
+                renderNotifications(payload.notifications || []);
+            } catch (error) {
+                console.error('Failed to load ranger dashboard:', error);
+                renderEmptyState(activeAlertsList, 'Dashboard unavailable — Unable to load live data from the database.');
+                renderEmptyState(recentResponsesList, 'Dashboard unavailable — Unable to load live data from the database.');
+                renderEmptyState(notificationList, 'Dashboard unavailable — Unable to load live data from the database.');
+                if (patrolMap) {
+                    patrolMap.innerHTML = '<div class="text-small text-muted">Dashboard unavailable — Unable to load live data from the database.</div>';
+                }
+            }
+        }
+
+        menuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        document.querySelectorAll(".mobile-menu a").forEach((link) => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        loadRangerDashboard();
+
+    </script>
+
+</body>
+</html>

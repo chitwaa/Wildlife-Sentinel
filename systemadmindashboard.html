@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Administration | Wildlife Sentinel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">🛡️</span>
+                <span>Wildlife Sentinel</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="systemadmindashboard.html" class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="users.php" class="nav-link">
+                    Users
+                </a>
+
+                <a href="zones.php" class="nav-link">
+                    Zones
+                </a>
+
+                <a href="settings.php" class="nav-link">
+                    Settings
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <div class="profile-mini">
+
+                    <div class="avatar" id="profileAvatar">A</div>
+
+                    <div>
+                        <div class="profile-mini-name" id="profileName">Loading…</div>
+
+                        <span class="text-small text-muted" id="profileRole">Loading…</span>
+                    </div>
+
+                </div>
+
+                <button class="menu-button" id="menuButton">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE NAVIGATION -->
+
+        <div class="mobile-menu" id="mobileMenu">
+
+            <a href="systemadmindashboard.html">
+                Dashboard
+            </a>
+
+            <a href="users.php">
+                Users
+            </a>
+
+            <a href="zones.php">
+                Zones
+            </a>
+
+            <a href="settings.php">
+                Settings
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="page">
+
+        <div class="container">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <header class="dashboard-header admin-page-header">
+
+                <div>
+
+                    <span class="badge badge-info">
+                        SYSTEM ADMINISTRATION
+                    </span>
+
+                    <h1>
+                        Administration Dashboard
+                    </h1>
+
+                    <p class="text-muted">
+                        Manage users, conservation zones, alert rules
+                        and system data sources.
+                    </p>
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =================================================
+                 OVERVIEW STATISTICS (loaded dynamically)
+            ================================================== -->
+
+            <section class="stats-grid admin-stat-grid" id="adminStats">
+
+                <!-- These values will be fetched from the backend -->
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" data-stat-key="users">—</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" data-stat-key="active_users">—</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🗺️</div>
+                    <div class="stat-value" data-stat-key="zones">—</div>
+                    <div class="stat-label">Active Zones</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-value" data-stat-key="critical_zones">—</div>
+                    <div class="stat-label">Critical Zones</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-value" data-stat-key="alert_rules">—</div>
+                    <div class="stat-label">Active Alert Rules</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📡</div>
+                    <div class="stat-value" data-stat-key="data_sources">—</div>
+                    <div class="stat-label">Active Data Sources</div>
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ADMINISTRATION GRID
+            ================================================== -->
+
+            <div class="admin-dashboard-grid">
+
+
+                <!-- =================================================
+                     USER ADMINISTRATION
+                ================================================== -->
+
+                <section class="card admin-users-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                User Administration
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Manage system accounts and role assignments.
+                            </p>
+
+                        </div>
+
+                        <a href="users.php"
+                           class="btn btn-primary btn-sm">
+                            Manage Users
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-user-list" id="userAdminList">
+
+                        <!-- This will be populated with real counts from the backend -->
+
+                    </div>
+
+                </section>
+
+                <!-- =================================================
+                     ZONE MANAGEMENT
+                ================================================== -->
+
+                <section class="card admin-zone-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Zone & Geofence Management
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Configure conservation areas and boundaries.
+                            </p>
+
+                        </div>
+
+                        <a href="zones.php"
+                           class="btn btn-outline btn-sm">
+                            Manage Zones
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-zone-list" id="zoneList">
+
+                        <!-- This will be populated with real zone data -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <section class="card admin-actions-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Administration
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Common system management tasks.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-action-grid">
+
+
+                                <a href="admincreateaccount.html" class="admin-action">
+
+                            <span class="admin-action-icon">
+                                👤
+                            </span>
+
+                            <strong>
+                                Create User
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Open account form
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="users.php" class="admin-action">
+
+                            <span class="admin-action-icon">
+                                👥
+                            </span>
+
+                            <strong>
+                                Manage Users
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Review roles and status
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="zones.php" class="admin-action">
+
+                            <span class="admin-action-icon">
+                                📍
+                            </span>
+
+                            <strong>
+                                Review Zones
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Inspect active boundaries
+                            </span>
+
+                        </a>
+
+
+
+                            <a href="settings.php" class="admin-action">
+
+                            <span class="admin-action-icon">
+                                🚨
+                            </span>
+
+                            <strong>
+                                Settings & Rules
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Manage thresholds and feeds
+                            </span>
+
+                        </a>
+
+                        <a href="#adminActivityList" class="admin-action">
+
+                            <span class="admin-action-icon">
+                                📝
+                            </span>
+
+                            <strong>
+                                Recent Activity
+                            </strong>
+
+                            <span class="text-small text-muted">
+                                Jump to audit trail
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     ALERT RULES
+                ================================================== -->
+
+                <section class="card admin-config-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Alert Rules
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Thresholds, severity levels and activation state from alert_rules.
+                            </p>
+
+                        </div>
+
+                        <a href="settings.php"
+                           class="btn btn-outline btn-sm">
+                            Open Rules
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-activity-list" id="alertRulesList">
+
+                        <!-- This will be populated with alert rule summaries -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     SYSTEM CONFIGURATION
+                ================================================== -->
+
+                <section class="card admin-config-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                System Configuration
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Current alert engine configuration.
+                            </p>
+
+                        </div>
+
+                        <a href="settings.php"
+                           class="btn btn-outline btn-sm">
+                            Configure
+                        </a>
+
+                    </div>
+
+
+                    <div class="admin-config-grid" id="configGrid">
+
+                        <!-- This will be populated with real configuration values -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     DATA SOURCES
+                ================================================== -->
+
+                <section class="card admin-data-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Data Sources
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Manage simulated and external data feeds.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-data-source-list" id="dataSourceList">
+
+                        <!-- This will be populated with real data source status -->
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     ADMINISTRATIVE ACTIVITY
+                ================================================== -->
+
+                <section class="card admin-activity-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 class="card-title">
+                                Recent Administrative Activity
+                            </h2>
+
+                            <p class="card-subtitle">
+                                Latest system configuration changes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-activity-list" id="adminActivityList">
+
+                        <!-- This will be populated with real activity logs -->
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+
+<!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="flex justify-between flex-wrap gap-md">
+
+                <div>
+
+                    <div class="brand footer-brand">
+
+                        <span class="brand-icon">
+                            🛡️
+                        </span>
+
+                        Wildlife Sentinel
+
+                    </div>
+
+                    <p class="footer-text">
+                        Intelligent wildlife protection.
+                    </p>
+
+                </div>
+
+                <div class="footer-text">
+                    System Admin
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT (only required for interactivity)
+    ====================================================== -->
+
+    <script>
+
+        const menuButton = document.getElementById("menuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const profileAvatar = document.getElementById("profileAvatar");
+        const profileName = document.getElementById("profileName");
+        const profileRole = document.getElementById("profileRole");
+        const statValues = document.querySelectorAll("[data-stat-key]");
+        const userAdminList = document.getElementById("userAdminList");
+        const zoneList = document.getElementById("zoneList");
+        const alertRulesList = document.getElementById("alertRulesList");
+        const configGrid = document.getElementById("configGrid");
+        const dataSourceList = document.getElementById("dataSourceList");
+        const adminActivityList = document.getElementById("adminActivityList");
+
+        const escapeMap = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (character) => escapeMap[character]);
+        }
+
+        function formatDateTime(value) {
+            if (!value) {
+                return "";
+            }
+
+            const parsedDate = new Date(String(value).replace(" ", "T"));
+
+            if (Number.isNaN(parsedDate.getTime())) {
+                return String(value);
+            }
+
+            return parsedDate.toLocaleString([], {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+        }
+
+        function initialsFromName(name) {
+            const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+            const letters = parts.slice(0, 2).map((part) => part.charAt(0)).join("");
+            return (letters || "A").toUpperCase();
+        }
+
+        function badgeClassForTone(tone) {
+            if (tone === "warning") {
+                return "badge-warning";
+            }
+
+            if (tone === "danger") {
+                return "badge-danger";
+            }
+
+            if (tone === "info") {
+                return "badge-info";
+            }
+
+            return "badge-success";
+        }
+
+        function statusTextClass(status) {
+            const normalized = String(status || "").toLowerCase();
+
+            if (normalized === "inactive" || normalized === "offline" || normalized === "critical") {
+                return "text-danger";
+            }
+
+            if (normalized === "warning") {
+                return "text-warning";
+            }
+
+            return "text-success";
+        }
+
+        function dataSourceStatusClass(status) {
+            const normalized = String(status || "").toLowerCase();
+
+            if (normalized === "warning") {
+                return "warning";
+            }
+
+            if (normalized === "offline") {
+                return "danger";
+            }
+
+            return "success";
+        }
+
+        function zoneToneClass(riskLevel) {
+            const normalized = String(riskLevel || "").toLowerCase();
+
+            if (normalized === "critical" || normalized === "high") {
+                return "badge-danger";
+            }
+
+            if (normalized === "medium") {
+                return "badge-warning";
+            }
+
+            return "badge-success";
+        }
+
+        function ruleToneClass(severity, isActive) {
+            if (!isActive) {
+                return "badge-info";
+            }
+
+            const normalized = String(severity || "").toLowerCase();
+
+            if (normalized === "critical" || normalized === "high") {
+                return "badge-danger";
+            }
+
+            if (normalized === "medium") {
+                return "badge-warning";
+            }
+
+            return "badge-success";
+        }
+
+        function actionIcon(actionType) {
+            const normalized = String(actionType || "").toLowerCase();
+
+            if (normalized.includes("create")) {
+                return "➕";
+            }
+
+            if (normalized.includes("update") || normalized.includes("edit")) {
+                return "✏️";
+            }
+
+            if (normalized.includes("delete") || normalized.includes("remove")) {
+                return "🗑️";
+            }
+
+            return "📝";
+        }
+
+        function sourceIcon(sourceType) {
+            const normalized = String(sourceType || "").toLowerCase();
+
+            if (normalized === "sensor") {
+                return "📟";
+            }
+
+            if (normalized === "api") {
+                return "🔗";
+            }
+
+            if (normalized === "manual") {
+                return "✍️";
+            }
+
+            return "📡";
+        }
+
+        function renderEmptyState(container, title, message) {
+            container.innerHTML = `<div class="text-small text-muted">${escapeHtml(title)} — ${escapeHtml(message)}</div>`;
+        }
+
+        function renderStats(stats) {
+            statValues.forEach((valueElement) => {
+                const key = valueElement.dataset.statKey;
+                valueElement.textContent = Number(stats?.[key] ?? 0).toLocaleString();
+            });
+        }
+
+        function renderProfile(profile) {
+            if (!profile) {
+                return;
+            }
+
+            const name = profile.full_name || "System Admin";
+            const roleLabel = profile.role_label || profile.role || "Administrator";
+
+            profileAvatar.textContent = profile.initials || initialsFromName(name);
+            profileName.textContent = name;
+            profileRole.textContent = roleLabel;
+        }
+
+        function renderUsers(users) {
+            if (!users.length) {
+                renderEmptyState(userAdminList, "No users found", "Create an account to populate this section.");
+                return;
+            }
+
+            userAdminList.innerHTML = users.map((user) => {
+                const roleClass = badgeClassForTone(user.role === "ADMIN" ? "info" : "success");
+                const statusClass = statusTextClass(user.status);
+
+                return `
+                    <div class="admin-user-row">
+                        <div class="admin-user-icon">${escapeHtml(initialsFromName(user.full_name))}</div>
+                        <div class="admin-user-info">
+                            <strong>${escapeHtml(user.full_name)}</strong>
+                            <span class="text-small text-muted">${escapeHtml(user.email)}</span>
+                            <span class="text-small ${statusClass}">${escapeHtml(user.status)}</span>
+                        </div>
+                        <div class="admin-user-count">
+                            <span class="badge ${roleClass}">${escapeHtml(user.role)}</span>
+                            <span class="text-small text-muted">${escapeHtml(user.zone_name)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderZones(zones) {
+            if (!zones.length) {
+                renderEmptyState(zoneList, "No zones found", "Add a conservation zone to populate this section.");
+                return;
+            }
+
+            zoneList.innerHTML = zones.map((zone) => {
+                const coordinates = zone.latitude !== null && zone.longitude !== null
+                    ? `${zone.latitude}, ${zone.longitude}`
+                    : "Coordinates not set";
+                const description = zone.description || "No description available.";
+
+                return `
+                    <div class="admin-zone-row">
+                        <div>
+                            <strong>${escapeHtml(zone.zone_name)}</strong>
+                            <span class="text-small text-muted">${escapeHtml(description)}</span>
+                            <span class="text-small text-muted">${escapeHtml(coordinates)}</span>
+                        </div>
+                        <span class="admin-active-label">${zone.is_active ? "Active" : "Inactive"}</span>
+                        <span class="badge ${zoneToneClass(zone.risk_level)}">${escapeHtml(zone.risk_level)}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderAlertRules(alertRules) {
+            if (!alertRules.length) {
+                renderEmptyState(alertRulesList, "No alert rules", "Create alert rules in settings to control how the alert engine behaves.");
+                return;
+            }
+
+            alertRulesList.innerHTML = alertRules.map((rule) => {
+                const thresholdValue = rule.threshold_value !== null && rule.threshold_value !== undefined
+                    ? `Threshold: ${rule.threshold_value}`
+                    : "No threshold set";
+
+                return `
+                    <div class="admin-activity-row">
+                        <div class="admin-activity-icon">🚨</div>
+                        <div>
+                            <strong>${escapeHtml(rule.rule_name)}</strong>
+                            <p class="text-small text-muted">${escapeHtml(rule.description || "No description available.")}</p>
+                        </div>
+                        <div>
+                            <span class="badge ${ruleToneClass(rule.severity, rule.is_active)}">${escapeHtml(rule.severity)}</span>
+                            <div class="text-small text-muted">${escapeHtml(thresholdValue)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderConfig(configItems) {
+            if (!configItems.length) {
+                renderEmptyState(configGrid, "No configuration entries", "Add rows to system_settings to populate this section.");
+                return;
+            }
+
+            configGrid.innerHTML = configItems.map((item) => `
+                <div class="admin-config-box">
+                    <strong>${escapeHtml(item.value)}</strong>
+                    <span class="text-small">${escapeHtml(item.name)}</span>
+                    <span class="text-small">${escapeHtml(item.description || "No description available.")}</span>
+                    <span class="text-small text-muted">Updated: ${escapeHtml(formatDateTime(item.updated_at))}</span>
+                </div>
+            `).join("");
+        }
+
+        function renderDataSources(dataSources) {
+            if (!dataSources.length) {
+                renderEmptyState(dataSourceList, "No data sources", "Create rows in data_sources to show feeds here.");
+                return;
+            }
+
+            dataSourceList.innerHTML = dataSources.map((source) => {
+                const syncText = source.last_sync_at ? `Last sync: ${formatDateTime(source.last_sync_at)}` : "No sync recorded";
+
+                return `
+                    <div class="admin-data-source">
+                        <div class="admin-data-info">
+                            <div class="admin-data-icon">${sourceIcon(source.source_type)}</div>
+                            <div>
+                                <strong>${escapeHtml(source.source_name)}</strong>
+                                <p class="text-small text-muted">${escapeHtml(source.source_type)} · ${escapeHtml(syncText)}</p>
+                                <p class="text-small text-muted">${escapeHtml(source.details || "No details available.")}</p>
+                            </div>
+                        </div>
+                        <div class="admin-data-status ${dataSourceStatusClass(source.status)}">${escapeHtml(source.status)}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderActivity(items) {
+            if (!items.length) {
+                renderEmptyState(adminActivityList, "No activity logs", "Administrative actions will appear here after they are recorded.");
+                return;
+            }
+
+            adminActivityList.innerHTML = items.map((item) => `
+                <div class="admin-activity-row">
+                    <div class="admin-activity-icon">${actionIcon(item.action_type)}</div>
+                    <div>
+                        <strong>${escapeHtml(item.actor_name)} · ${escapeHtml(item.action_type)} ${escapeHtml(item.entity_type)}</strong>
+                        <p class="text-small text-muted">${escapeHtml(item.description || item.entity_name || "No description available.")}</p>
+                    </div>
+                    <span class="text-small text-muted">${escapeHtml(formatDateTime(item.created_at))}</span>
+                </div>
+            `).join("");
+        }
+
+        async function loadAdminDashboard() {
+            try {
+                const response = await fetch("backend/admindashboarddata.php", {
+                    credentials: "same-origin"
+                });
+
+                if (response.status === 401) {
+                    window.location.href = "login.html?error=invalid";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const payload = await response.json();
+
+                if (!payload.success) {
+                    throw new Error(payload.error || "Unable to load admin dashboard data.");
+                }
+
+                renderProfile(payload.profile);
+                renderStats(payload.stats);
+                renderUsers(payload.user_admin || []);
+                renderZones(payload.zones || []);
+                renderAlertRules(payload.alert_rules || []);
+                renderConfig(payload.config || []);
+                renderDataSources(payload.data_sources || []);
+                renderActivity(payload.activity || []);
+            } catch (error) {
+                console.error("Failed to load admin dashboard:", error);
+                renderEmptyState(userAdminList, "Dashboard unavailable", "Unable to load live data from the database.");
+                renderEmptyState(zoneList, "Dashboard unavailable", "Unable to load live data from the database.");
+                renderEmptyState(alertRulesList, "Dashboard unavailable", "Unable to load live data from the database.");
+                renderEmptyState(configGrid, "Dashboard unavailable", "Unable to load live data from the database.");
+                renderEmptyState(dataSourceList, "Dashboard unavailable", "Unable to load live data from the database.");
+                renderEmptyState(adminActivityList, "Dashboard unavailable", "Unable to load live data from the database.");
+            }
+        }
+
+        menuButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("active");
+        });
+
+        loadAdminDashboard();
+
+    </script>
+
+</body>
+
+</html>
