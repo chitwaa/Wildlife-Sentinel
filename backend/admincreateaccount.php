@@ -20,7 +20,7 @@ session_start();
 // ------------------------------------------------------------------
 // 2. DATABASE CONNECTION
 // ------------------------------------------------------------------
-require_once 'dbconfiguration.php'; // Adjust path if needed
+require_once __DIR__ . '/dbconfiguration.php';
 $pdo = getPDO();
 
 // ------------------------------------------------------------------

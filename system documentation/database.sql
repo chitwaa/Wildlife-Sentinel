@@ -28,6 +28,14 @@ CREATE TABLE zones (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Insert default zones
+INSERT INTO zones (zone_id, zone_name, description, latitude, longitude, risk_level, is_active) VALUES
+(1, 'North Sector', 'Northern conservation area with diverse wildlife habitats', -1.286389, 36.817223, 'MEDIUM', TRUE),
+(2, 'East Corridor', 'Wildlife migration corridor along eastern boundary', -1.350000, 37.000000, 'LOW', TRUE),
+(3, 'West Reserve', 'Protected western reserve with critical breeding grounds', -1.500000, 35.500000, 'HIGH', TRUE),
+(4, 'Central Valley', 'Central valley with high human-wildlife interaction', -1.000000, 36.500000, 'MEDIUM', TRUE),
+(5, 'Coastal Wetlands', 'Coastal wetlands ecosystem important for waterfowl', -4.000000, 39.000000, 'LOW', TRUE);
+
 
 -- =========================================================
 -- 2. USERS

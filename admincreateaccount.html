@@ -298,24 +298,12 @@
                                     <option value="">
                                         No zone assigned
                                     </option>
-
-                                    <option value="1">
-                                        Mosi-oa-Tunya Zone
-                                    </option>
-
-                                    <option value="2">
-                                        Lower Zambezi Zone
-                                    </option>
-
-                                    <option value="3">
-                                        Kafue Zone
-                                    </option>
+                                    <option value="" disabled>Loading zones...</option>
 
                                 </select>
 
                                 <span class="form-help">
-                                    Zone assignments will eventually be
-                                    loaded from the system's zones table.
+                                    Zone assignments are loaded from the system's zones table.
                                 </span>
 
                             </div>
@@ -562,6 +550,33 @@
 
         }
 
+        // ----- Load zones from database -----
+        async function loadZones() {
+            const zoneSelect = document.getElementById('zone');
+            try {
+                const response = await fetch('backend/getzones.php');
+                const data = await response.json();
+                
+                if (data.success && data.zones) {
+                    zoneSelect.innerHTML = '<option value="">No zone assigned</option>';
+                    data.zones.forEach(zone => {
+                        const option = document.createElement('option');
+                        option.value = zone.zone_id;
+                        option.textContent = zone.zone_name;
+                        zoneSelect.appendChild(option);
+                    });
+                } else {
+                    console.error('Failed to load zones:', data.error);
+                    zoneSelect.innerHTML = '<option value="">Error loading zones</option>';
+                }
+            } catch (error) {
+                console.error('Error fetching zones:', error);
+                zoneSelect.innerHTML = '<option value="">Error loading zones</option>';
+            }
+        }
+
+        // Load zones when page loads
+        document.addEventListener('DOMContentLoaded', loadZones);
 
     </script>
 

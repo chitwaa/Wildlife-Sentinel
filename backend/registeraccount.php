@@ -9,7 +9,7 @@ session_start();
 // ------------------------------------------------------------------
 // 1. DATABASE CONNECTION
 // ------------------------------------------------------------------
-require_once '../backend/dbconfiguration.php';
+require_once __DIR__ . '/dbconfiguration.php';
 $pdo = getPDO();
 
 // ------------------------------------------------------------------
@@ -28,7 +28,7 @@ $email       = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
 $password    = $_POST['password'] ?? '';
 $confirmPass = $_POST['confirmPassword'] ?? '';
 $role        = $_POST['role'] ?? '';
-$zoneId      = isset($_POST['zone']) && $_POST['zone'] !== '' ? (int)$_POST['zone'] : null;
+$zoneId      = isset($_POST['zone_id']) && $_POST['zone_id'] !== '' ? (int)$_POST['zone_id'] : null;
 $terms       = isset($_POST['terms']) ? true : false;
 
 // ------------------------------------------------------------------

@@ -173,13 +173,9 @@
                             <label for="zone" class="form-label">
                                 Primary zone (optional)
                             </label>
-                            <select name="zone" id="zone" class="form-control">
+                            <select name="zone_id" id="zone" class="form-control">
                                 <option value="">None specified</option>
-                                <option value="1">North Sector</option>
-                                <option value="2">East Corridor</option>
-                                <option value="3">West Reserve</option>
-                                <option value="4">Central Valley</option>
-                                <option value="5">Coastal Wetlands</option>
+                                <option value="" disabled>Loading zones...</option>
                             </select>
                             <div class="form-help">If you are assigned to a specific area, select it here.</div>
                         </div>
@@ -232,6 +228,34 @@
          ========================================================= -->
 
     <script>
+        // ----- Load zones from database -----
+        async function loadZones() {
+            const zoneSelect = document.getElementById('zone');
+            try {
+                const response = await fetch('backend/getzones.php');
+                const data = await response.json();
+                
+                if (data.success && data.zones) {
+                    zoneSelect.innerHTML = '<option value="">None specified</option>';
+                    data.zones.forEach(zone => {
+                        const option = document.createElement('option');
+                        option.value = zone.zone_id;
+                        option.textContent = zone.zone_name;
+                        zoneSelect.appendChild(option);
+                    });
+                } else {
+                    console.error('Failed to load zones:', data.error);
+                    zoneSelect.innerHTML = '<option value="">Error loading zones</option>';
+                }
+            } catch (error) {
+                console.error('Error fetching zones:', error);
+                zoneSelect.innerHTML = '<option value="">Error loading zones</option>';
+            }
+        }
+
+        // Load zones when page loads
+        document.addEventListener('DOMContentLoaded', loadZones);
+
         // ----- Slideshow (same as landing page) -----
         const slideshowImages = [
             "images/image1.jpg",
